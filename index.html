@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>小5社会 下巻 第16回「明治時代(2)」一問一答チャレンジ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style palette */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ebe0f7;
+      --tertiary: #0096cc;
+      --tertiary-container: #dcf4fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Noto Sans JP first for Japanese script) */
+      --font-headline: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(21 127 75 / 0.22);
+      --shadow-positive-deep: 0 10px 26px rgb(21 127 75 / 0.32);
+      --shadow-warning: 0 4px 16px rgb(184 74 0 / 0.22);
+      --shadow-warning-deep: 0 10px 26px rgb(184 74 0 / 0.32);
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 3. Shared semantic, focus, type scale, spacing, motion tokens */
+      --positive: #157f4b;
+      --on-positive: #ffffff;
+      --positive-container: #dff7eb;
+      --warning: #b84a00;
+      --on-warning: #ffffff;
+      --warning-container: #fff0e2;
+      --focus: #c2207f;
+
+      /* Focused Tool type scale */
+      --display-size: clamp(1.65rem, 1.35rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.0625rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .kicker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      letter-spacing: 0;
+      margin: var(--space-sm) 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .lead-copy {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* Stats strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      animation: cardIn var(--dur-long) var(--ease-bounce) both;
+    }
+    .stat-card:nth-child(2) {
+      box-shadow: var(--shadow-sky);
+      animation-delay: 60ms;
+    }
+    .stat-card:nth-child(3) {
+      box-shadow: var(--shadow-grape);
+      animation-delay: 120ms;
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      font-weight: 900;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .stat-value.accent {
+      color: var(--primary);
+    }
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Lollipop progress bar */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    /* Controls bar */
+    .controls-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .utility-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons & Chips */
+    .btn, .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-size: var(--body-size);
+      line-height: 1.3;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled), .chip:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled), .chip:active:not(:disabled) {
+      transform: var(--press-scale);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .chip {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 700;
+      border: 2px solid transparent;
+    }
+    .chip:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .btn-positive:hover:not(:disabled) {
+      box-shadow: var(--shadow-positive-deep);
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: var(--on-warning);
+      box-shadow: var(--shadow-warning);
+    }
+    .btn-warning:hover:not(:disabled) {
+      box-shadow: var(--shadow-warning-deep);
+    }
+
+    .btn-quiet {
+      background: var(--surface-container);
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-danger-arm {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Main Quiz Stage */
+    .stage-wrapper {
+      container-type: inline-size;
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink-deep);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      position: relative;
+    }
+
+    .quiz-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .unit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .q-number-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.85rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .retry-badge {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .cleared-badge {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .queue-counter {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .question-text {
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.08rem + 0.6vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .reveal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .btn-large {
+      min-height: 54px;
+      padding: var(--space-md) var(--space-xl);
+      font-size: 1.08rem;
+      flex: 1 1 240px;
+    }
+
+    .answer-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: popReveal var(--dur-short) var(--ease-bounce) both;
+    }
+
+    .answer-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .answer-main {
+      font-family: var(--font-headline);
+      font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
+      font-weight: 900;
+      color: var(--on-surface);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .explanation-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.7;
+    }
+    .explanation-title {
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    .judge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .feedback-banner {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      align-self: flex-start;
+    }
+
+    /* Round Complete / Victory Views */
+    .summary-card {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .summary-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .summary-badge-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sky);
+    }
+
+    .summary-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .missed-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .missed-pill {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Reference Checklist Section */
+    .checklist-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .checklist-items {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .checklist-row {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .checklist-row.is-mastered {
+      background: var(--positive-container);
+    }
+    .checklist-row.is-missed {
+      background: var(--warning-container);
+    }
+
+    .checklist-qnum {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--primary);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      font-variant-numeric: tabular-nums;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .checklist-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .checklist-q {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--on-surface);
+    }
+    .checklist-a {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .checklist-status-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-note {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding-bottom: var(--space-lg);
+    }
+
+    /* Container queries */
+    @container (max-width: 520px) {
+      .quiz-card {
+        padding: var(--space-lg);
+      }
+      .judge-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .checklist-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+      .checklist-qnum {
+        justify-self: start;
+      }
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popReveal {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Header -->
+    <header>
+      <span class="kicker-badge">
+        <i data-lucide="sparkles" aria-hidden="true" width="16" height="16"></i>
+        <span>小学5年生 社会 下巻 第16回</span>
+      </span>
+      <h1 class="display-title">明治時代(2) 一問一答<em>チャレンジ</em></h1>
+      <p class="lead-copy">
+        自由民権運動・条約改正・日清・日露戦争・産業革命と明治の文化まで、重要ポイントをゲーム感覚で反復マスター！間違えた問題は全問終了後に自動で再出題されます。
+      </p>
+    </header>
+
+    <!-- Live Mastery Progress Strip -->
+    <section class="stats-grid" aria-label="学習の進みぐあい">
+      <div class="stat-card">
+        <div class="stat-label">
+          <i data-lucide="trophy" aria-hidden="true" width="16" height="16"></i>
+          <span>クリア済み（マスター）</span>
+        </div>
+        <div class="stat-value accent" id="stat-mastered">0 / 35 問</div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0" id="mastery-progressbar">
+          <div class="progress-fill" id="mastery-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">
+          <i data-lucide="repeat" aria-hidden="true" width="16" height="16"></i>
+          <span>現在のラウンド</span>
+        </div>
+        <div class="stat-value" id="stat-round">第1ラウンド</div>
+        <div class="stat-sub" id="stat-round-sub">残り 35問 ・ 再出題待ち 0問</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">
+          <i data-lucide="flame" aria-hidden="true" width="16" height="16"></i>
+          <span>れんぞく正解</span>
+        </div>
+        <div class="stat-value" id="stat-streak">0 連続</div>
+        <div class="stat-sub" id="stat-best-streak">最高きろく: 0 連続</div>
+      </div>
+    </section>
+
+    <!-- Unit Filter & Utility Controls -->
+    <section class="controls-panel" aria-label="出題範囲とモード設定">
+      <div class="controls-row">
+        <div class="filter-group" role="group" aria-label="単元でしぼりこみ">
+          <button type="button" class="chip" data-unit="all" aria-pressed="true" onclick="selectUnit('all')">すべて (35問)</button>
+          <button type="button" class="chip" data-unit="1" aria-pressed="false" onclick="selectUnit('1')">① 自由民権・憲法</button>
+          <button type="button" class="chip" data-unit="2" aria-pressed="false" onclick="selectUnit('2')">② 条約改正</button>
+          <button type="button" class="chip" data-unit="3" aria-pressed="false" onclick="selectUnit('3')">③ 日清・日露戦争</button>
+          <button type="button" class="chip" data-unit="4" aria-pressed="false" onclick="selectUnit('4')">④ 産業・社会・文化</button>
+        </div>
+        <div class="utility-group">
+          <button type="button" class="chip" id="btn-shuffle" aria-pressed="false" onclick="toggleShuffle()">
+            <i data-lucide="shuffle" aria-hidden="true" width="16" height="16"></i>
+            <span id="shuffle-label">順番どおり</span>
+          </button>
+          <button type="button" class="btn btn-quiet" id="btn-reset" onclick="handleReset(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+            <span>最初からやり直す</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Quiz Stage -->
+    <main class="stage-wrapper" aria-live="polite">
+      <!-- Active Question Card -->
+      <article class="quiz-card" id="question-stage">
+        <div class="quiz-card-header">
+          <div class="tag-row">
+            <span class="q-number-badge" id="q-badge">Q1</span>
+            <span class="unit-tag" id="q-unit-tag">① 自由民権運動と憲法</span>
+            <span class="retry-badge hidden" id="q-retry-badge">
+              <i data-lucide="refresh-cw" aria-hidden="true" width="14" height="14"></i>
+              <span>リベンジ出題！</span>
+            </span>
+            <span class="cleared-badge hidden" id="q-cleared-badge">
+              <i data-lucide="check-circle-2" aria-hidden="true" width="14" height="14"></i>
+              <span>クリア済み</span>
+            </span>
+          </div>
+          <span class="queue-counter" id="q-position">1 / 35 問目</span>
+        </div>
+
+        <h2 class="question-text" id="q-text">設問を読み込み中です…</h2>
+
+        <div id="feedback-slot" class="feedback-banner hidden">
+          <i data-lucide="sparkles" aria-hidden="true" width="16" height="16"></i>
+          <span id="feedback-text"></span>
+        </div>
+
+        <!-- Step 1: Reveal Answer Button -->
+        <div class="reveal-actions" id="reveal-action-row">
+          <button type="button" class="btn btn-primary btn-large" id="btn-reveal" onclick="revealAnswer()">
+            <i data-lucide="lightbulb" aria-hidden="true" width="20" height="20"></i>
+            <span>分かった！（正解と解説を見る）</span>
+          </button>
+        </div>
+
+        <!-- Step 2: Answer, Explanation, and Self-Judgment -->
+        <div class="answer-panel hidden" id="answer-panel">
+          <div>
+            <div class="answer-label">
+              <i data-lucide="check" aria-hidden="true" width="16" height="16"></i>
+              <span>正解（こたえ）</span>
+            </div>
+            <p class="answer-main" id="a-text"></p>
+          </div>
+
+          <div class="explanation-box">
+            <div class="explanation-title">
+              <i data-lucide="book-open" aria-hidden="true" width="16" height="16"></i>
+              <span>なるほど解説</span>
+            </div>
+            <div id="e-text"></div>
+          </div>
+
+          <div class="judge-grid">
+            <button type="button" class="btn btn-positive btn-large" id="btn-correct" onclick="judgeAnswer(true)">
+              <i data-lucide="circle-check-big" aria-hidden="true" width="20" height="20"></i>
+              <span>正解した！</span>
+            </button>
+            <button type="button" class="btn btn-warning btn-large" id="btn-wrong" onclick="judgeAnswer(false)">
+              <i data-lucide="rotate-cw" aria-hidden="true" width="20" height="20"></i>
+              <span>間違えた（再度出題）</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Round Summary / Retry / Mastery Card -->
+      <article class="quiz-card summary-card hidden" id="summary-stage">
+        <div class="summary-hero">
+          <div class="summary-badge-icon" aria-hidden="true" id="summary-svg-wrap">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+              <path d="M4 22h16"></path>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="kicker-badge" id="summary-kicker">ラウンド完了</span>
+            <h2 class="summary-title" id="summary-title">第1ラウンド終了！</h2>
+            <p class="lead-copy" id="summary-desc"></p>
+          </div>
+        </div>
+
+        <div id="missed-list-block" class="hidden">
+          <div class="stat-label" style="margin-bottom: var(--space-sm);">
+            <i data-lucide="alert-circle" aria-hidden="true" width="16" height="16"></i>
+            <span>もう一度チャレンジする問題</span>
+          </div>
+          <div class="missed-pills" id="missed-pills"></div>
+        </div>
+
+        <div class="reveal-actions" id="summary-actions">
+          <button type="button" class="btn btn-primary btn-large" id="btn-start-retry" onclick="startRetryRound()">
+            <i data-lucide="zap" aria-hidden="true" width="20" height="20"></i>
+            <span>間違えた問題に再チャレンジ！</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-large hidden" id="btn-restart-unit" onclick="restartCurrentUnit()">
+            <i data-lucide="play" aria-hidden="true" width="20" height="20"></i>
+            <span>この範囲をもう1回チャレンジ！</span>
+          </button>
+        </div>
+      </article>
+    </main>
+
+    <!-- Full Checklist / Quick Review Section -->
+    <section class="checklist-card" aria-label="全問チェックリスト">
+      <div class="checklist-header">
+        <div>
+          <h2 class="section-heading">全問チェックリスト（弱点・進みぐあい）</h2>
+          <p class="lead-copy">選んだ単元の問題一覧です。「この問題へ」を押すとすぐにその問題に挑戦できます。</p>
+        </div>
+        <button type="button" class="btn btn-quiet" id="btn-toggle-checklist" onclick="toggleChecklist()">
+          <i data-lucide="list-checks" aria-hidden="true" width="16" height="16"></i>
+          <span id="checklist-toggle-label">一覧をひらく</span>
+        </button>
+      </div>
+      <div class="checklist-items hidden" id="checklist-items"></div>
+    </section>
+
+    <footer class="footer-note">
+      出典：小学5年生社会 下巻 第16回「明治時代(2)」まとめプリント・確認テスト・解答の内容にもとづいて作成。
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const UNITS = {
+      '1': `① 自由民権運動と憲法`,
+      '2': `② 条約改正への道のり`,
+      '3': `③ 日清・日露戦争と国際的地位`,
+      '4': `④ 産業・社会・明治の文化`
+    };
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        unit: `1`,
+        q: `1874年、政府を去った板垣退助らが、国民の代表が参加する国会を開くよう求めて提出した文書を何といいますか。`,
+        a: `民撰議院設立の建白書（みんせんぎいんせつりつのけんぱくしょ）`,
+        e: `征韓論に敗れて政府を去った板垣退助らが1874年に提出し、薩摩・長州などの藩閥政治を批判しました。これが「自由民権運動」の始まりです。`
+      },
+      {
+        id: 2,
+        unit: `1`,
+        q: `国会の開設や憲法の制定、国民の権利を求めて全国に広がった運動を何といいますか。`,
+        a: `自由民権運動（じゆうみんけんうんどう）`,
+        e: `都市の知識人だけでなく、全国の豪農や一般の人々にも広がり、各地で演説会が開かれました。`
+      },
+      {
+        id: 3,
+        unit: `1`,
+        q: `1881年に出された、1890年に国会を開くと約束した天皇のことばを何といいますか。`,
+        a: `国会開設の勅諭（こっかいかいせつのちょくゆ）`,
+        e: `自由民権運動が全国に広がる中、1881年に「1890年に国会を開くと約束」した「国会開設の勅諭」が出されました。これをきっかけに政党づくりや憲法制定の準備が本格化しました。`
+      },
+      {
+        id: 4,
+        unit: `1`,
+        q: `国会開設の勅諭が出されたあと、板垣退助がつくった政党と、大隈重信がつくった政党をそれぞれ何といいますか。`,
+        a: `自由党（板垣退助）・立憲改進党（大隈重信）`,
+        e: `1881年に板垣退助を中心に「自由党」が、1882年に大隈重信を中心に「立憲改進党」が結成され、日本における政党政治の土台ができました。`
+      },
+      {
+        id: 5,
+        unit: `1`,
+        q: `1885年に内閣制度が始まったとき、初代の内閣総理大臣になった人物はだれですか。`,
+        a: `伊藤博文（いとうひろぶみ）`,
+        e: `1885年に太政官制にかわって内閣制度がつくられ、伊藤博文が初代内閣総理大臣に就任しました。伊藤博文はヨーロッパ（ドイツなど）で憲法の調査も行いました。`
+      },
+      {
+        id: 6,
+        unit: `1`,
+        q: `1889年2月11日に発布された、アジアで最初の近代的な憲法を何といいますか。`,
+        a: `大日本帝国憲法（だいにっぽんていこくけんぽう）`,
+        e: `天皇が国民に授ける形で発布され、主権は天皇にあり（天皇主権）、天皇は陸海軍を統帥するなど強い権限を持っていました。国民は「臣民」とされ、権利は法律の範囲内で認められました。`
+      },
+      {
+        id: 7,
+        unit: `1`,
+        q: `1890年に開かれた第1回帝国議会は、どの2つの議院から成り立つ二院制でしたか。`,
+        a: `衆議院（しゅうぎいん）と貴族院（きぞくいん）`,
+        e: `選挙で選ばれた議員による「衆議院」と、皇族・華族・天皇に任命された人などからなる「貴族院」の二院制がとられました。`
+      },
+      {
+        id: 8,
+        unit: `1`,
+        q: `1890年の第1回衆議院議員選挙で、選挙権が与えられたのはどのような人ですか。（年齢・性別・税額）`,
+        a: `満25歳以上の男子で、直接国税15円以上を納める人`,
+        e: `当時の全人口の約1.1%にあたる限られた裕福な男性にしか選挙権がありませんでした。その後、普通選挙運動を経て、1925年に満25歳以上のすべての男子へ、1945年に満20歳以上の男女へと広がりました。`
+      },
+      {
+        id: 9,
+        unit: `2`,
+        q: `江戸時代末期に結んだ不平等条約には、領事裁判権のほかに、日本が何を持っていないという不利な点がありましたか。`,
+        a: `関税自主権（かんぜいじしゅけん）`,
+        e: `関税自主権がないため、外国製品にかける関税の税率を日本が自由に決められず、国内産業を十分に守れなかったことが大きな問題でした。もう一つの不利な点は、外国人の犯罪を日本の法律で裁けない「領事裁判権（治外法権）」でした。`
+      },
+      {
+        id: 10,
+        unit: `2`,
+        q: `1880年代、外務大臣の井上馨が条約改正のために外国の要人を招いて開いた洋風パーティーの会場を何といいますか。`,
+        a: `鹿鳴館（ろくめいかん）`,
+        e: `日本が欧米並みの近代国家であることを示すための「欧化政策」が行われましたが、「行きすぎた欧米まね」として国民から強い反発を受けました。`
+      },
+      {
+        id: 11,
+        unit: `2`,
+        q: `1886年、イギリスの貨物船が紀伊半島沖で沈没し、日本人乗客全員が死亡したのにイギリス人船長が軽い罪ですんだ事件を何といいますか。`,
+        a: `ノルマントン号事件`,
+        e: `領事裁判権があったため、イギリス領事の裁判で船長は禁固3か月の軽い罪にとどまり、日本の世論は「不平等条約を早く改正すべきだ」と強く反発しました。`
+      },
+      {
+        id: 12,
+        unit: `2`,
+        q: `1894年（日清戦争の直前）、イギリスとの間で日英通商航海条約を結び、領事裁判権の撤廃に成功した外務大臣はだれですか。`,
+        a: `陸奥宗光（むつむねみつ）`,
+        e: `1894年に陸奥宗光が領事裁判権の撤廃に成功し、1899年から実施されました。大日本帝国憲法や法整備によって近代国家として認められたことが背景にあります。`
+      },
+      {
+        id: 13,
+        unit: `2`,
+        q: `1911年、アメリカなどとの交渉によって関税自主権を完全に回復した外務大臣はだれですか。`,
+        a: `小村寿太郎（こむらじゅたろう）`,
+        e: `日清戦争・日露戦争を経て日本の国際的地位が高まったことにより、1911年に小村寿太郎が関税自主権の完全回復を実現し、不平等条約の改正がついに完了しました。`
+      },
+      {
+        id: 14,
+        unit: `3`,
+        q: `1894年、朝鮮での農民の反乱（甲午農民戦争）をきっかけに、日本と清が朝鮮の支配権をめぐって戦った戦争を何といいますか。`,
+        a: `日清戦争（にっしんせんそう）`,
+        e: `1894年から1895年にかけて戦われ、近代化した陸海軍を持つ日本が清に勝利しました。`
+      },
+      {
+        id: 15,
+        unit: `3`,
+        q: `1895年、日清戦争の講和条約として、山口県で結ばれた条約を何といいますか。（また、日本側の全権はだれですか）`,
+        a: `下関条約（しものせきじょうやく）／日本全権：伊藤博文・陸奥宗光`,
+        e: `日本全権の伊藤博文・陸奥宗光と、清全権の李鴻章との間で結ばれました。清は朝鮮の独立を認め、賠償金（2億両＝約3億1000万円）を支払うことになりました。`
+      },
+      {
+        id: 16,
+        unit: `3`,
+        q: `下関条約で、日本が清からゆずり受けた主な地域を2つ答えなさい。（澎湖諸島をのぞく）`,
+        a: `遼東半島（りょうとうはんとう）と台湾（たいわん）`,
+        e: `日本は台湾を最初の植民地とし、台湾総督府を置きました。また、得た賠償金の一部は官営八幡製鉄所の建設などに使われました。`
+      },
+      {
+        id: 17,
+        unit: `3`,
+        q: `下関条約の直後、ロシア・フランス・ドイツの3国が日本に対して遼東半島を清へ返すよう要求した出来事を何といいますか。`,
+        a: `三国干渉（さんごくかんしょう）`,
+        e: `南下政策を進めるロシアが中心となり、フランス・ドイツとともに遼東半島の返還を求めました。日本は要求を受け入れざるを得ず、「臥薪嘗胆（がしんしょうたん）」を合言葉にロシアへの対抗心を強めました。`
+      },
+      {
+        id: 18,
+        unit: `3`,
+        q: `1902年、ロシアの南下に対抗するため、日本がヨーロッパの強国と結んだ同盟を何といいますか。`,
+        a: `日英同盟（にちえいどうめい）`,
+        e: `ロシアの東アジア進出を警戒していたイギリスと日本の利害が一致し、1902年に日英同盟が結ばれました。`
+      },
+      {
+        id: 19,
+        unit: `3`,
+        q: `1904年から1905年にかけて、満州と朝鮮をめぐって日本とロシアが戦った戦争を何といいますか。（日本海海戦の司令長官はだれですか）`,
+        a: `日露戦争（にちろせんそう）／日本海海戦：東郷平八郎（とうごうへいはちろう）`,
+        e: `陸戦の奉天会戦や旅順攻防戦、海戦の日本海海戦（東郷平八郎率いる連合艦隊がバルチック艦隊を撃破）を経て、日本は優勢に立ちましたが、兵力と資金の限界に達していました。`
+      },
+      {
+        id: 20,
+        unit: `3`,
+        q: `1905年、アメリカ大統領（ルーズベルト）の仲介で結ばれた、日露戦争の講和条約を何といいますか。（また、日本全権はだれですか）`,
+        a: `ポーツマス条約（日本全権：小村寿太郎）`,
+        e: `アメリカのポーツマスで結ばれました。ロシアは韓国における日本の優越権を認め、旅順・大連の租借権や南満州鉄道の権利、北緯50度以南の樺太（南樺太）を日本にゆずりました。`
+      },
+      {
+        id: 21,
+        unit: `3`,
+        q: `ポーツマス条約の内容に対して、重い税金に苦しんでいた国民が不満を爆発させ、東京で起きた暴動を何といいますか。（また、不満の主な理由は何ですか）`,
+        a: `日比谷焼打事件（ひびややきうちじけん）／理由：賠償金が得られなかったため`,
+        e: `多額の戦費と多くの犠牲を払ったにもかかわらず賠償金がゼロだったため、国民の怒りが爆発し、東京の日比谷公園での抗議集会から交番や新聞社などを襲う日比谷焼打事件が起こりました。`
+      },
+      {
+        id: 22,
+        unit: `3`,
+        q: `1905年、日本が韓国（大韓帝国）を保護国にしたときに置いた役所と、その初代トップ（統監）はだれですか。`,
+        a: `韓国統監府（かんこくとうかんふ）／初代統監：伊藤博文`,
+        e: `日本は韓国の外交権をうばい保護国化しました。1909年、伊藤博文は中国・ハルビン駅で韓国の独立運動家・安重根（アンジュングン）に暗殺されました。`
+      },
+      {
+        id: 23,
+        unit: `3`,
+        q: `1910年、日本が韓国を植民地にして支配下に置いた出来事と、そのときに置かれた役所を何といいますか。`,
+        a: `韓国併合（かんこくへいごう）／朝鮮総督府（ちょうせんそうとくふ）`,
+        e: `1910年の韓国併合により、朝鮮半島では朝鮮総督府による厳しい支配が行われ、土地調査事業や日本語教育の強制などが進められました。`
+      },
+      {
+        id: 24,
+        unit: `4`,
+        q: `1890年代ごろ、日本でもっとも早く産業革命が進んだのは何工業ですか。（生糸・綿糸など）`,
+        a: `軽工業（けいこうぎょう）／繊維工業`,
+        e: `富岡製糸場や大阪紡績会社などを中心に、製糸業（生糸）や紡績業（綿糸）などの軽工業が急速に発展しました。生糸はアメリカなどへの最大の輸出品となり、外貨をかせぎました。`
+      },
+      {
+        id: 25,
+        unit: `4`,
+        q: `日清戦争の賠償金の一部を使い、1901年に福岡県（北九州市）で操業を始めた官営の製鉄所を何といいますか。`,
+        a: `八幡製鉄所（やはたせいてつしょ）`,
+        e: `日本の重工業発展の拠点となりました。近くにある筑豊炭田の石炭と、中国（大冶鉄山）などから輸入した鉄鉱石を使って鉄鋼をつくり、造船業や鉄道の発展を支えました。`
+      },
+      {
+        id: 26,
+        unit: `4`,
+        q: `八幡製鉄所の操業などにより、1900年代以降に日本で発達した鉄鋼・造船・機械などの工業をまとめて何といいますか。`,
+        a: `重工業（じゅうこうぎょう）`,
+        e: `軽工業に続いて、日露戦争前後から鉄鋼・造船・機械などの重工業が本格的に発達し、日本の工業化がさらに進みました。`
+      },
+      {
+        id: 27,
+        unit: `4`,
+        q: `栃木県の銅山から流れ出た有害物質が渡良瀬川を汚染し、周囲の農作物や住民に深刻な被害を出した、日本初の大きな公害問題を何といいますか。`,
+        a: `足尾銅山鉱毒事件（あしおどうざんこうどくじけん）`,
+        e: `近代産業が急速に発達する一方で、環境破壊や健康被害を引き起こす公害問題が発生した代表的な例です。`
+      },
+      {
+        id: 28,
+        unit: `4`,
+        q: `足尾銅山鉱毒事件で被害を受けた人々を救うため、衆議院議員を辞めて明治天皇に直訴した人物はだれですか。`,
+        a: `田中正造（たなかしょうぞう）`,
+        e: `田中正造は国会で何度も被害の救済を訴えましたが改善されず、1901年に衆議院議員を辞職して、明治天皇に直訴状を差し出そうとしました。`
+      },
+      {
+        id: 29,
+        unit: `4`,
+        q: `1907年、小学校の義務教育の年限は何年間に延長されましたか。`,
+        a: `6年間`,
+        e: `1900年に4年間の義務教育の授業料が無償化され、さらに1907年に6年間へと延長されて就学率は9割を超えました。教育の普及は日本の産業や文化の発展を支えました。`
+      },
+      {
+        id: 30,
+        unit: `4`,
+        q: `明治時代の科学・医学分野で、破傷風菌の純粋培養と血清療法を発見し、ペスト菌も発見した細菌学者はだれですか。`,
+        a: `北里柴三郎（きたさとしばさぶろう）`,
+        e: `ドイツに留学してコッホに学び、伝染病研究所を設立するなど日本の近代医学の発展に大きく貢献しました。`
+      },
+      {
+        id: 31,
+        unit: `4`,
+        q: `明治〜大正時代に活躍し、黄熱病などの研究で世界に名を知られた細菌学者はだれですか。`,
+        a: `野口英世（のぐちひでよ）`,
+        e: `幼いころ左手に大やけどを負いながらも努力を重ね、アメリカなどで感染症の研究に命を捧げました。`
+      },
+      {
+        id: 32,
+        unit: `4`,
+        q: `胃腸薬「タカジアスターゼ」の発明や「アドレナリン」の結晶化に成功した高峰譲吉とともに、米ぬかから「オリザニン（ビタミンB1）」を発見した化学者はだれですか。`,
+        a: `鈴木梅太郎（すずきうめたろう）`,
+        e: `鈴木梅太郎が発見したオリザニン（ビタミンB1）は、当時多くの人を苦しめていた脚気（かっけ）の予防・治療に役立つ画期的な発見でした。`
+      },
+      {
+        id: 33,
+        unit: `4`,
+        q: `明治時代の文学者で、『吾輩は猫である』『坊っちゃん』を書いた人物と、『舞姫』『高瀬舟』を書いた人物をそれぞれ答えなさい。`,
+        a: `夏目漱石（『吾輩は猫である』『坊っちゃん』）・森鴎外（『舞姫』『高瀬舟』）`,
+        e: `このほか、樋口一葉（『たけくらべ』）、島崎藤村（『破戒』）、石川啄木（『一握の砂』）、正岡子規（短歌・俳句の革新）などが活躍しました。`
+      },
+      {
+        id: 34,
+        unit: `4`,
+        q: `日露戦争のとき、弟の無事を願って反戦詩『君死にたまふこと勿れ』を発表した歌人はだれですか。`,
+        a: `与謝野晶子（よさのあきこ）`,
+        e: `情熱的な短歌を集めた歌集『みだれ髪』でも知られています。また、同じころ内村鑑三や幸徳秋水らも非戦論（戦争反対）を唱えました。`
+      },
+      {
+        id: 35,
+        unit: `4`,
+        q: `明治時代の美術・音楽で、日本画の横山大観（岡倉天心の指導）、洋画の黒田清輝（『湖畔』）、彫刻の高村光雲（『老猿』）とならび、『荒城の月』『花』を作曲した音楽家はだれですか。`,
+        a: `滝廉太郎（たきれんたろう）`,
+        e: `明治の文化は、西洋の新しい技術や表現を取り入れながら、日本の伝統と融合させて新しい芸術を生み出したことが特徴です。`
+      }
+    ];
+
+    let appState = {
+      unitFilter: `all`,
+      shuffle: false,
+      round: 1,
+      queue: [],
+      cursor: 0,
+      retryQueue: [],
+      masteredIds: [],
+      missedIds: [],
+      revealed: false,
+      streak: 0,
+      bestStreak: 0,
+      roundFinished: false,
+      checklistOpen: false
+    };
+
+    function getFilteredIds(unit) {
+      return QUESTIONS
+        .filter(function(item) { return unit === `all` || item.unit === unit; })
+        .map(function(item) { return item.id; });
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildFreshQueue(unit, shouldShuffle) {
+      const ids = getFilteredIds(unit);
+      return shouldShuffle ? shuffleArray(ids) : ids;
+    }
+
+    function findQuestionById(id) {
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        if (QUESTIONS[i].id === id) return QUESTIONS[i];
+      }
+      return null;
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback if persistence fails silently
+        }
+      }
+    }
+
+    function refreshIcons() {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+    }
+
+    function renderStats() {
+      const scopeIds = getFilteredIds(appState.unitFilter);
+      const totalInScope = scopeIds.length;
+      const masteredInScope = scopeIds.filter(function(id) {
+        return appState.masteredIds.indexOf(id) !== -1;
+      }).length;
+
+      const masteredEl = document.getElementById('stat-mastered');
+      const progressEl = document.getElementById('mastery-progress-fill');
+      const progressbarEl = document.getElementById('mastery-progressbar');
+      const roundEl = document.getElementById('stat-round');
+      const roundSubEl = document.getElementById('stat-round-sub');
+      const streakEl = document.getElementById('stat-streak');
+      const bestStreakEl = document.getElementById('stat-best-streak');
+
+      if (masteredEl) masteredEl.textContent = `${masteredInScope} / ${totalInScope} 問`;
+      const pct = totalInScope > 0 ? Math.round((masteredInScope / totalInScope) * 100) : 0;
+      if (progressEl) progressEl.style.width = `${pct}%`;
+      if (progressbarEl) {
+        progressbarEl.setAttribute('aria-valuemax', String(totalInScope));
+        progressbarEl.setAttribute('aria-valuenow', String(masteredInScope));
+      }
+
+      const remaining = Math.max(0, appState.queue.length - appState.cursor);
+      if (roundEl) {
+        roundEl.textContent = appState.round === 1 ? `第1ラウンド` : `リベンジ 第${appState.round}ラウンド`;
+      }
+      if (roundSubEl) {
+        roundSubEl.textContent = `残り ${remaining}問 ・ 再出題待ち ${appState.retryQueue.length}問`;
+      }
+
+      if (streakEl) streakEl.textContent = `${appState.streak} 連続`;
+      if (bestStreakEl) bestStreakEl.textContent = `最高きろく: ${appState.bestStreak} 連続`;
+    }
+
+    function renderControls() {
+      const unitChips = document.querySelectorAll('[data-unit]');
+      unitChips.forEach(function(chip) {
+        const isSelected = chip.getAttribute('data-unit') === appState.unitFilter;
+        chip.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
+
+      const shuffleBtn = document.getElementById('btn-shuffle');
+      const shuffleLabel = document.getElementById('shuffle-label');
+      if (shuffleBtn) shuffleBtn.setAttribute('aria-pressed', appState.shuffle ? 'true' : 'false');
+      if (shuffleLabel) shuffleLabel.textContent = appState.shuffle ? `ランダム出題` : `順番どおり`;
+    }
+
+    function showFeedback(text) {
+      const slot = document.getElementById('feedback-slot');
+      const textEl = document.getElementById('feedback-text');
+      if (!slot || !textEl) return;
+      if (!text) {
+        slot.classList.add('hidden');
+        return;
+      }
+      textEl.textContent = text;
+      slot.classList.remove('hidden');
+    }
+
+    function renderStage() {
+      const questionStage = document.getElementById('question-stage');
+      const summaryStage = document.getElementById('summary-stage');
+      if (!questionStage || !summaryStage) return;
+
+      if (appState.roundFinished || appState.cursor >= appState.queue.length) {
+        appState.roundFinished = true;
+        questionStage.classList.add('hidden');
+        summaryStage.classList.remove('hidden');
+        renderSummaryStage();
+        return;
+      }
+
+      questionStage.classList.remove('hidden');
+      summaryStage.classList.add('hidden');
+
+      const qId = appState.queue[appState.cursor];
+      const item = findQuestionById(qId);
+      if (!item) return;
+
+      const badgeEl = document.getElementById('q-badge');
+      const unitEl = document.getElementById('q-unit-tag');
+      const retryEl = document.getElementById('q-retry-badge');
+      const clearedEl = document.getElementById('q-cleared-badge');
+      const posEl = document.getElementById('q-position');
+      const qTextEl = document.getElementById('q-text');
+      const revealRow = document.getElementById('reveal-action-row');
+      const answerPanel = document.getElementById('answer-panel');
+      const aTextEl = document.getElementById('a-text');
+      const eTextEl = document.getElementById('e-text');
+
+      if (badgeEl) badgeEl.textContent = `Q${item.id}`;
+      if (unitEl) unitEl.textContent = UNITS[item.unit] || ``;
+      if (retryEl) {
+        if (appState.round > 1 || appState.missedIds.indexOf(item.id) !== -1) {
+          retryEl.classList.remove('hidden');
+        } else {
+          retryEl.classList.add('hidden');
+        }
+      }
+      if (clearedEl) {
+        if (appState.masteredIds.indexOf(item.id) !== -1) {
+          clearedEl.classList.remove('hidden');
+        } else {
+          clearedEl.classList.add('hidden');
+        }
+      }
+      if (posEl) posEl.textContent = `${appState.cursor + 1} / ${appState.queue.length} 問目`;
+      if (qTextEl) qTextEl.textContent = item.q;
+      if (aTextEl) aTextEl.textContent = item.a;
+      if (eTextEl) eTextEl.textContent = item.e;
+
+      if (appState.revealed) {
+        if (revealRow) revealRow.classList.add('hidden');
+        if (answerPanel) answerPanel.classList.remove('hidden');
+      } else {
+        if (revealRow) revealRow.classList.remove('hidden');
+        if (answerPanel) answerPanel.classList.add('hidden');
+      }
+    }
+
+    function renderSummaryStage() {
+      const kickerEl = document.getElementById('summary-kicker');
+      const titleEl = document.getElementById('summary-title');
+      const descEl = document.getElementById('summary-desc');
+      const missedBlock = document.getElementById('missed-list-block');
+      const missedPills = document.getElementById('missed-pills');
+      const retryBtn = document.getElementById('btn-start-retry');
+      const restartBtn = document.getElementById('btn-restart-unit');
+
+      const retryCount = appState.retryQueue.length;
+      const totalInRound = appState.queue.length;
+      const clearedInRound = Math.max(0, totalInRound - retryCount);
+
+      if (retryCount > 0) {
+        if (kickerEl) kickerEl.textContent = `第${appState.round}ラウンド完了`;
+        if (titleEl) titleEl.textContent = `${totalInRound}問中 ${clearedInRound}問クリア！あと${retryCount}問！`;
+        if (descEl) descEl.textContent = `間違えた問題をまとめて再出題します。リベンジ戦で全問クリアを目指しましょう！`;
+
+        if (missedBlock) missedBlock.classList.remove('hidden');
+        if (missedPills) {
+          missedPills.innerHTML = '';
+          appState.retryQueue.forEach(function(id) {
+            const qItem = findQuestionById(id);
+            const pill = document.createElement('span');
+            pill.className = 'missed-pill';
+            pill.textContent = qItem ? `Q${qItem.id}：${qItem.a}` : `Q${id}`;
+            missedPills.appendChild(pill);
+          });
+        }
+        if (retryBtn) {
+          retryBtn.classList.remove('hidden');
+          retryBtn.innerHTML = `<i data-lucide="zap" aria-hidden="true" width="20" height="20"></i><span>間違えた ${retryCount}問 に再チャレンジ！</span>`;
+        }
+        if (restartBtn) restartBtn.classList.add('hidden');
+      } else {
+        if (kickerEl) kickerEl.textContent = `完全マスター達成！`;
+        if (titleEl) titleEl.textContent = `全問クリアおめでとう！`;
+        if (descEl) descEl.textContent = `選択した範囲の問題をすべて「正解した！」でクリアしました（最高連続正解：${appState.bestStreak}問）。この調子でテストもバッチリ！`;
+        if (missedBlock) missedBlock.classList.add('hidden');
+        if (retryBtn) retryBtn.classList.add('hidden');
+        if (restartBtn) restartBtn.classList.remove('hidden');
+      }
+      refreshIcons();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-items');
+      const toggleLabel = document.getElementById('checklist-toggle-label');
+      if (!container) return;
+
+      if (appState.checklistOpen) {
+        container.classList.remove('hidden');
+        if (toggleLabel) toggleLabel.textContent = `一覧をとじる`;
+      } else {
+        container.classList.add('hidden');
+        if (toggleLabel) toggleLabel.textContent = `一覧をひらく`;
+        return;
+      }
+
+      const ids = getFilteredIds(appState.unitFilter);
+      container.innerHTML = '';
+
+      ids.forEach(function(id) {
+        const item = findQuestionById(id);
+        if (!item) return;
+
+        const isMastered = appState.masteredIds.indexOf(id) !== -1;
+        const isMissed = appState.retryQueue.indexOf(id) !== -1 || (!isMastered && appState.missedIds.indexOf(id) !== -1);
+
+        const row = document.createElement('div');
+        row.className = 'checklist-row';
+        if (isMastered) row.classList.add('is-mastered');
+        else if (isMissed) row.classList.add('is-missed');
+
+        const num = document.createElement('span');
+        num.className = 'checklist-qnum';
+        num.textContent = `Q${item.id}`;
+
+        const body = document.createElement('div');
+        body.className = 'checklist-body';
+
+        const qEl = document.createElement('div');
+        qEl.className = 'checklist-q';
+        qEl.textContent = item.q;
+
+        const aEl = document.createElement('div');
+        aEl.className = 'checklist-a';
+        const statusText = isMastered ? `【クリア！】` : (isMissed ? `【要復習】` : `【未挑戦】`);
+        aEl.textContent = `${statusText} 答え：${item.a}`;
+
+        body.appendChild(qEl);
+        body.appendChild(aEl);
+
+        const jumpBtn = document.createElement('button');
+        jumpBtn.type = 'button';
+        jumpBtn.className = 'btn btn-quiet checklist-status-btn';
+        jumpBtn.textContent = `この問題へ`;
+        jumpBtn.onclick = function() { jumpToQuestion(item.id); };
+
+        row.appendChild(num);
+        row.appendChild(body);
+        row.appendChild(jumpBtn);
+        container.appendChild(row);
+      });
+    }
+
+    function renderAll() {
+      renderStats();
+      renderControls();
+      renderStage();
+      renderChecklist();
+      refreshIcons();
+    }
+
+    function revealAnswer() {
+      appState.revealed = true;
+      showFeedback(``);
+      renderStage();
+      refreshIcons();
+      saveState();
+    }
+
+    function judgeAnswer(isCorrect) {
+      if (appState.cursor >= appState.queue.length) return;
+      const currentId = appState.queue[appState.cursor];
+
+      if (isCorrect) {
+        if (appState.masteredIds.indexOf(currentId) === -1) {
+          appState.masteredIds.push(currentId);
+        }
+        appState.missedIds = appState.missedIds.filter(function(id) { return id !== currentId; });
+        appState.retryQueue = appState.retryQueue.filter(function(id) { return id !== currentId; });
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) {
+          appState.bestStreak = appState.streak;
+        }
+        showFeedback(appState.streak >= 3 ? `すごい！${appState.streak}問れんぞく正解！` : `ナイス！Q${currentId} をクリアしました！`);
+      } else {
+        if (appState.retryQueue.indexOf(currentId) === -1) {
+          appState.retryQueue.push(currentId);
+        }
+        if (appState.missedIds.indexOf(currentId) === -1) {
+          appState.missedIds.push(currentId);
+        }
+        appState.masteredIds = appState.masteredIds.filter(function(id) { return id !== currentId; });
+        appState.streak = 0;
+        showFeedback(`Q${currentId} を再出題リストに入れました（全問終了後に再挑戦！）`);
+      }
+
+      appState.cursor += 1;
+      appState.revealed = false;
+
+      if (appState.cursor >= appState.queue.length) {
+        appState.roundFinished = true;
+      }
+
+      renderAll();
+      saveState();
+    }
+
+    function startRetryRound() {
+      if (appState.retryQueue.length === 0) return;
+      const nextQueue = appState.shuffle ? shuffleArray(appState.retryQueue) : appState.retryQueue.slice();
+      appState.round += 1;
+      appState.queue = nextQueue;
+      appState.retryQueue = [];
+      appState.cursor = 0;
+      appState.revealed = false;
+      appState.roundFinished = false;
+      showFeedback(`リベンジ 第${appState.round}ラウンド開始！`);
+      renderAll();
+      saveState();
+    }
+
+    function restartCurrentUnit() {
+      const fresh = buildFreshQueue(appState.unitFilter, appState.shuffle);
+      const scopeSet = getFilteredIds(appState.unitFilter);
+      appState.masteredIds = appState.masteredIds.filter(function(id) { return scopeSet.indexOf(id) === -1; });
+      appState.missedIds = appState.missedIds.filter(function(id) { return scopeSet.indexOf(id) === -1; });
+      appState.round = 1;
+      appState.queue = fresh;
+      appState.retryQueue = [];
+      appState.cursor = 0;
+      appState.revealed = false;
+      appState.roundFinished = false;
+      showFeedback(``);
+      renderAll();
+      saveState();
+    }
+
+    function selectUnit(unit) {
+      if (appState.unitFilter === unit && !appState.roundFinished) return;
+      appState.unitFilter = unit;
+      appState.round = 1;
+      appState.queue = buildFreshQueue(unit, appState.shuffle);
+      appState.retryQueue = [];
+      appState.cursor = 0;
+      appState.revealed = false;
+      appState.roundFinished = false;
+      showFeedback(``);
+      renderAll();
+      saveState();
+    }
+
+    function toggleShuffle() {
+      appState.shuffle = !appState.shuffle;
+      const remaining = appState.queue.slice(appState.cursor);
+      const done = appState.queue.slice(0, appState.cursor);
+      if (appState.shuffle) {
+        appState.queue = done.concat(shuffleArray(remaining));
+      } else {
+        remaining.sort(function(a, b) { return a - b; });
+        appState.queue = done.concat(remaining);
+      }
+      renderAll();
+      saveState();
+    }
+
+    function toggleChecklist() {
+      appState.checklistOpen = !appState.checklistOpen;
+      renderChecklist();
+      saveState();
+    }
+
+    function jumpToQuestion(id) {
+      const idx = appState.queue.indexOf(id);
+      if (idx !== -1 && !appState.roundFinished) {
+        appState.cursor = idx;
+      } else {
+        appState.round = 1;
+        appState.queue = buildFreshQueue(appState.unitFilter, false);
+        const foundIdx = appState.queue.indexOf(id);
+        appState.cursor = foundIdx !== -1 ? foundIdx : 0;
+        appState.retryQueue = [];
+        appState.roundFinished = false;
+      }
+      appState.revealed = false;
+      showFeedback(`Q${id} に移動しました`);
+      renderAll();
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-arm');
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true" width="16" height="16"></i><span>もう一度押すとリセット</span>`;
+        refreshIcons();
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-arm');
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i><span>最初からやり直す</span>`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-arm');
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i><span>最初からやり直す</span>`;
+
+      appState = {
+        unitFilter: `all`,
+        shuffle: false,
+        round: 1,
+        queue: buildFreshQueue(`all`, false),
+        cursor: 0,
+        retryQueue: [],
+        masteredIds: [],
+        missedIds: [],
+        revealed: false,
+        streak: 0,
+        bestStreak: 0,
+        roundFinished: false,
+        checklistOpen: appState.checklistOpen
+      };
+      showFeedback(`記録をリセットして第1ラウンドからスタートしました！`);
+      renderAll();
+      saveState();
+    }
+
+    async function initApp() {
+      appState.queue = buildFreshQueue(`all`, false);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.queue) && saved.queue.length > 0) {
+            const validIds = QUESTIONS.map(function(q) { return q.id; });
+            const sanitizeList = function(list) {
+              if (!Array.isArray(list)) return [];
+              return list.filter(function(id) { return validIds.indexOf(id) !== -1; });
+            };
+            appState.unitFilter = UNITS[saved.unitFilter] || saved.unitFilter === `all` ? saved.unitFilter : `all`;
+            appState.shuffle = Boolean(saved.shuffle);
+            appState.round = typeof saved.round === 'number' && saved.round >= 1 ? saved.round : 1;
+            appState.queue = sanitizeList(saved.queue);
+            if (appState.queue.length === 0) {
+              appState.queue = buildFreshQueue(appState.unitFilter, appState.shuffle);
+            }
+            appState.cursor = typeof saved.cursor === 'number' ? Math.min(Math.max(0, saved.cursor), appState.queue.length) : 0;
+            appState.retryQueue = sanitizeList(saved.retryQueue);
+            appState.masteredIds = sanitizeList(saved.masteredIds);
+            appState.missedIds = sanitizeList(saved.missedIds);
+            appState.revealed = Boolean(saved.revealed);
+            appState.streak = typeof saved.streak === 'number' ? saved.streak : 0;
+            appState.bestStreak = typeof saved.bestStreak === 'number' ? saved.bestStreak : 0;
+            appState.roundFinished = Boolean(saved.roundFinished);
+            appState.checklistOpen = Boolean(saved.checklistOpen);
+          }
+        } catch (err) {
+          // Proceed with fresh state on read error
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
